@@ -65,10 +65,10 @@ module riscv_regfile
 //-----------------------------------------------------------------
 // Xilinx specific register file (single issue)
 //-----------------------------------------------------------------
-generate
-if (SUPPORT_REGFILE_XILINX)
-begin: REGFILE_XILINX_SINGLE
-
+//generate
+//if (SUPPORT_REGFILE_XILINX)
+//begin: REGFILE_XILINX_SINGLE
+`ifdef DEF_SUPPORT_REGFILE_XILINX
     riscv_xilinx_2r1w
     u_reg
     (
@@ -84,12 +84,13 @@ begin: REGFILE_XILINX_SINGLE
         ,.ra_value_o(ra0_value_o)
         ,.rb_value_o(rb0_value_o)
     );
-end
+//end
 //-----------------------------------------------------------------
 // Flop based register file
 //-----------------------------------------------------------------
-else
-begin: REGFILE
+//else
+//begin: REGFILE
+`else
     reg [31:0] reg_r1_q;
     reg [31:0] reg_r2_q;
     reg [31:0] reg_r3_q;
@@ -401,7 +402,8 @@ begin: REGFILE
     endfunction
     `endif
 
-end
-endgenerate
+//end
+//endgenerate
+`endif
 
 endmodule
